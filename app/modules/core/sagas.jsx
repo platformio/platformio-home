@@ -85,7 +85,7 @@ function* watchNotifyError() {
         'https://github.com/platformio/platformio-core/issues/2811',
       ],
       [
-        /Error: You are not connected to the Internet|HTTPSConnectionPool/g,
+        /You are not connected to the Internet|HTTPSConnectionPool/g,
         'https://github.com/platformio/platformio-core/issues/1348',
       ],
       [
@@ -97,19 +97,19 @@ function* watchNotifyError() {
         'https://github.com/platformio/platform-espressif32/issues/470',
       ],
       [
-        /Error: Could not find the package/g,
+        /Could not find the package/g,
         'https://github.com/platformio/platformio-home/issues/2144',
       ],
       [
-        /Error: Unknown development platform/g,
+        /Unknown development platform/g,
         'https://github.com/platformio/platformio-home/issues/2123',
       ],
       [
-        /Error: Unknown board ID/g,
+        /Unknown board ID/g,
         'https://github.com/platformio/platformio-home/issues/1768',
       ],
       [
-        /Error: Could not find one of .* manifest files/g,
+        /Could not find one of .* manifest files/g,
         'https://github.com/platformio/platformio-home/issues/1785',
       ],
     ];

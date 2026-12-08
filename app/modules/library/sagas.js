@@ -386,7 +386,7 @@ function* watchUninstallOrUpdateLibrary() {
         err = err_;
         if (
           err instanceof jsonrpc.JsonRpcError &&
-          err.data.includes('Error: Could not find the package')
+          err.data.includes('Could not find the package')
         ) {
           yield put(deleteEntity(/^installedLibs/));
           if (action.type === actions.UNINSTALL_LIBRARY) {
