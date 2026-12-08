@@ -19,8 +19,21 @@
 import * as actions from './actions';
 import * as selectors from './selectors';
 
-import { call, put, select, take, takeLatest } from 'redux-saga/effects';
-import { deleteEntity, updateEntity } from '../../store/actions';
+import {
+  STATE_SAVED,
+  STORE_READY,
+  deleteEntity,
+  saveState,
+  updateEntity,
+  updateStorageItem,
+} from '../../store/actions';
+import { call, delay, put, race, select, take, takeLatest } from 'redux-saga/effects';
+import {
+  coreSupportsCodeVerifier,
+  createS256Challenge,
+  prunePendingLogins,
+  randomToken,
+} from './oauth';
 import { notifyError, notifySuccess, osOpenUrl } from '../core/actions';
 
 import { backendFetchData } from '../../store/backend';
@@ -28,10 +41,14 @@ import { inIframe } from '../core/helpers';
 import jsonrpc from 'jsonrpc-lite';
 import { message } from 'antd';
 import qs from 'querystringify';
+import { selectStorageItem } from '../../store/selectors';
 
 const ACCOUNTS_AUTH_OPENID_ENDPOINT =
   'https://auth.accounts.platformio.org/realms/pioaccount/protocol/openid-connect/auth';
 const ACCOUNTS_AUTH_CLIENT_ID = 'pio-user-api';
+// In the storage that PIO Core keeps (homestate.json): a login started in
+// VSCode's PIO Home comes back to PIO Home in the system browser
+const PENDING_LOGINS_KEY = 'accountPendingLogins';
 
 function showAPIErrorMessage(output) {
   output = output.replace(/[\\r\\n]+\'/, '').trim();
@@ -46,6 +63,33 @@ function getRedirectUri() {
     window.location.pathname +
     qs.stringify(currentSearch, true);
   return currentLocation + `&piohomeacc_uri=${encodeURIComponent(currentLocation)}`;
+}
+
+// The application state (Core's version, the storage) is loaded
+function* waitForStore() {
+  if (!(yield select(selectStorageItem, 'coreVersion'))) {
+    yield take(STORE_READY);
+  }
+}
+
+function* savePendingLogins(pendingLogins) {
+  yield put(updateStorageItem(PENDING_LOGINS_KEY, pendingLogins));
+  yield put(saveState());
+  const { saved } = yield race({ saved: take(STATE_SAVED), timeout: delay(10000) });
+  return Boolean(saved);
+}
+
+// Removes and returns the login that `state` started, if it hasn't expired
+function* takePendingLogin(state) {
+  yield call(waitForStore);
+  const pendingLogins = prunePendingLogins(
+    yield select(selectStorageItem, PENDING_LOGINS_KEY),
+    Date.now()
+  );
+  const login = state ? pendingLogins[state] : undefined;
+  delete pendingLogins[state];
+  yield call(savePendingLogins, pendingLogins);
+  return login;
 }
 
 function* watchLoadAccountInfo() {
@@ -64,12 +108,20 @@ function* watchLoadAccountInfo() {
           document.title,
           decodeURIComponent(locSearch.piohomeacc_uri)
         );
-        yield call(
-          loginAccountWithCode,
-          ACCOUNTS_AUTH_CLIENT_ID,
-          locSearch.code,
-          getRedirectUri()
-        );
+        const login = yield call(takePendingLogin, locSearch.state);
+        if (login) {
+          yield call(
+            loginAccountWithCode,
+            ACCOUNTS_AUTH_CLIENT_ID,
+            locSearch.code,
+            getRedirectUri(),
+            login.codeVerifier
+          );
+        } else {
+          message.error(
+            'This login has expired or was not started here. Please log in again.'
+          );
+        }
       }
     }
 
@@ -116,14 +168,40 @@ function* watchLoginAccount() {
 
 function* watchLoginWithProvider() {
   yield takeLatest(actions.LOGIN_WITH_PROVIDER, function* ({ provider }) {
-    const scopeList = 'openid offline_access email profile';
-    const url = `${ACCOUNTS_AUTH_OPENID_ENDPOINT}?client_id=${encodeURIComponent(
-      ACCOUNTS_AUTH_CLIENT_ID
-    )}&redirect_uri=${encodeURIComponent(
-      getRedirectUri()
-    )}&response_type=code&scope=${encodeURIComponent(
-      scopeList
-    )}&kc_idp_hint=${encodeURIComponent(provider)}`;
+    yield call(waitForStore);
+    const state = randomToken();
+    const login = { createdAt: Date.now() };
+    const query = {
+      client_id: ACCOUNTS_AUTH_CLIENT_ID,
+      redirect_uri: getRedirectUri(),
+      response_type: 'code',
+      scope: 'openid offline_access email profile',
+      kc_idp_hint: provider,
+      state,
+    };
+    if (coreSupportsCodeVerifier(yield select(selectStorageItem, 'coreVersion'))) {
+      const codeVerifier = randomToken();
+      const codeChallenge = yield call(createS256Challenge, codeVerifier);
+      if (codeChallenge) {
+        login.codeVerifier = codeVerifier;
+        query.code_challenge = codeChallenge;
+        query.code_challenge_method = 'S256';
+      }
+    }
+    const pendingLogins = prunePendingLogins(
+      yield select(selectStorageItem, PENDING_LOGINS_KEY),
+      Date.now()
+    );
+    pendingLogins[state] = login;
+    if (!(yield call(savePendingLogins, pendingLogins))) {
+      return yield put(
+        notifyError(
+          'Could not log in PIO Account',
+          new Error('Could not save the login')
+        )
+      );
+    }
+    const url = ACCOUNTS_AUTH_OPENID_ENDPOINT + qs.stringify(query, true);
     if (inIframe()) {
       yield put(osOpenUrl(url));
     } else {
@@ -132,11 +210,15 @@ function* watchLoginWithProvider() {
   });
 }
 
-function* loginAccountWithCode(client_id, code, redirectUri) {
+function* loginAccountWithCode(client_id, code, redirectUri, codeVerifier) {
+  const params = ['login_with_code', client_id, code, redirectUri];
+  if (codeVerifier) {
+    params.push(codeVerifier);
+  }
   try {
     yield call(backendFetchData, {
       query: 'account.call_client',
-      params: ['login_with_code', client_id, code, redirectUri],
+      params,
     });
   } catch (err) {
     if (err && err.data) {
