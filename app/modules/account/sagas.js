@@ -133,9 +133,12 @@ function* watchLoadAccountInfo() {
         ],
       });
     } catch (err) {
+      // Not logged in. PIO Core prefixes its message with "Error: " or, since
+      // 6.1.10, with the exception's name ("AccountNotAuthorized: ")
       if (
         !(
-          err instanceof jsonrpc.JsonRpcError && err.data.includes('Error: You are not')
+          err instanceof jsonrpc.JsonRpcError &&
+          String(err.data).includes('You are not authorized')
         )
       ) {
         yield put(notifyError('Could not load PIO Account information', err));
