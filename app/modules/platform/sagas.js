@@ -168,7 +168,7 @@ function* watchLoadPlatformData() {
       } catch (err) {
         if (
           err instanceof jsonrpc.JsonRpcError &&
-          err.data.includes('Error: Unknown development platform')
+          err.data.includes('Unknown development platform')
         ) {
           yield put(deleteEntity(/^installedPlatforms/));
           const state = yield select();
@@ -214,7 +214,7 @@ function* watchLoadInstalledPlatforms() {
         }
         if (
           lastError instanceof jsonrpc.JsonRpcError &&
-          !lastError.data.includes('Error: Unknown development platform')
+          !lastError.data.includes('Unknown development platform')
         ) {
           break;
         }
@@ -372,7 +372,7 @@ function* watchUninstallOrUpdatePlatform() {
         err = err_;
         if (
           err instanceof jsonrpc.JsonRpcError &&
-          err.data.includes('Error: Unknown development platform')
+          err.data.includes('Unknown development platform')
         ) {
           yield put(deleteEntity(/^installedPlatforms/));
           const state = yield select();
