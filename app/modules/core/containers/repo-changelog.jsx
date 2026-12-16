@@ -26,6 +26,14 @@ import DOMPurify from 'dompurify';
 import { requestContent } from '../actions';
 import { selectRequestedContent } from '../selectors';
 
+// Open links from release notes in a new tab instead of replacing PIO Home
+DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+  if ('target' in node) {
+    node.setAttribute('target', '_blank');
+    node.setAttribute('rel', 'noopener noreferrer');
+  }
+});
+
 class RepositoryChangelog extends React.Component {
   static propTypes = {
     uri: PropTypes.string.isRequired,
@@ -92,14 +100,6 @@ class ReleaseNotes extends React.Component {
   };
 
   render() {
-    const renderer = new marked.Renderer();
-    renderer.link = function (token) {
-      const link = marked.Renderer.prototype.link.call(this, token);
-      return link.replace('<a', '<a target="_blank" ');
-    };
-    marked.setOptions({
-      renderer: renderer,
-    });
     return (
       <div className="release-notes">
         <h2>Release Notes</h2>
