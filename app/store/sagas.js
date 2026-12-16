@@ -21,7 +21,6 @@ import * as actions from './actions';
 import { all, call, put, select, takeLatest } from 'redux-saga/effects';
 
 import { INPUT_FILTER_DELAY } from '../config';
-import accountSagas from '../modules/account/sagas';
 import { asyncDelay } from '../modules/core/helpers';
 import { backendFetchData } from './backend';
 import coreSagas from '../modules/core/sagas';
@@ -96,7 +95,6 @@ export default function* root() {
       watchLoadStore,
       autoSaveState,
       watchLazyUpdateInputValue,
-      ...accountSagas,
       ...coreSagas,
       ...deviceSagas,
       ...homeSagas,

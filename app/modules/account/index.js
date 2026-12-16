@@ -14,22 +14,51 @@
  * limitations under the License.
  */
 
-import MultiPage from '../core/components/multipage';
 import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
-import routes from './routes';
-import { selectIsUserLogged } from './selectors';
+import { osOpenUrl } from '../core/actions';
 
 class AccountIndex extends React.Component {
   static propTypes = {
-    userLogged: PropTypes.bool,
+    osOpenUrl: PropTypes.func.isRequired,
   };
 
   render() {
     return (
-      <section className="account-module">
-        <MultiPage routes={routes} disableMenu={!this.props.userLogged} />
+      <section className="page-container">
+        <h1>PlatformIO Account</h1>
+        <p>
+          Your account is now managed from the command line. In VSCode, open a terminal
+          with <i>Quick Access → Miscellaneous → PlatformIO Core CLI</i>.
+        </p>
+        <ul>
+          <li>
+            <code>pio account login</code>: sign in
+          </li>
+          <li>
+            <code>pio account register</code>: create an account (open the link in the
+            confirmation email in the same browser)
+          </li>
+          <li>
+            <code>pio account show</code>: account details and subscriptions
+          </li>
+          <li>
+            <code>pio account logout</code>: sign out
+          </li>
+        </ul>
+        <p>
+          More commands:{' '}
+          <a
+            onClick={() =>
+              this.props.osOpenUrl(
+                'https://docs.piolabs.com/get-started/platformio-account'
+              )
+            }
+          >
+            PlatformIO Account docs
+          </a>
+        </p>
       </section>
     );
   }
@@ -37,10 +66,4 @@ class AccountIndex extends React.Component {
 
 // Redux
 
-function mapStateToProps(state) {
-  return {
-    userLogged: selectIsUserLogged(state),
-  };
-}
-
-export default connect(mapStateToProps)(AccountIndex);
+export default connect(null, { osOpenUrl })(AccountIndex);
