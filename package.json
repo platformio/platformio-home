@@ -42,7 +42,7 @@
     "url-parse": "~1.5.3"
   },
   "devDependencies": {
-    "@babel/core": "~7.16.0",
+    "@babel/core": "~7.29.6",
     "@babel/eslint-parser": "~7.16.0",
     "@babel/plugin-proposal-class-properties": "~7.16.0",
     "@babel/plugin-proposal-function-bind": "~7.16.0",
