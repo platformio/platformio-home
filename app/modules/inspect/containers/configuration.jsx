@@ -209,7 +209,7 @@ class InspectionFormComponent extends React.Component {
           <a
             onClick={() =>
               this.props.osOpenUrl(
-                'http://docs.platformio.org/page/projectconf/build_configurations.html'
+                'https://docs.piolabs.com/guides/projects/build-configurations'
               )
             }
           >

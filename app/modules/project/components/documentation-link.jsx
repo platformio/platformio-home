@@ -17,42 +17,27 @@
 import { Icon, Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import React from 'react';
-import { SCOPE_PLATFORMIO } from '@project/constants';
+import { docsSlug } from '@core/helpers';
 
 export class DocumentationLink extends React.PureComponent {
   static propTypes = {
     // data
     children: PropTypes.any,
-    name: PropTypes.string,
-    group: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
     scope: PropTypes.string.isRequired,
 
     // callbacks
     onClick: PropTypes.func.isRequired,
   };
 
-  getDocumentationUrl(scope, group, name) {
-    const pageParts = [scope];
-    if (scope !== SCOPE_PLATFORMIO) {
-      pageParts.push(group);
-    }
-    const page = `section_${pageParts.join('_')}.html`;
-    const hash =
-      name !== undefined
-        ? name.replace(/[^a-z]/g, '-')
-        : `${group.toLowerCase()}-options`;
-
-    return `https://docs.platformio.org/en/latest/projectconf/${encodeURIComponent(
-      page
-    )}#${encodeURIComponent(hash)}`;
+  getDocumentationUrl(scope, name) {
+    return `https://docs.piolabs.com/reference/platformio-ini/${scope}/${docsSlug(name)}`;
   }
 
   handleClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    this.props.onClick(
-      this.getDocumentationUrl(this.props.scope, this.props.group, this.props.name)
-    );
+    this.props.onClick(this.getDocumentationUrl(this.props.scope, this.props.name));
   };
 
   render() {

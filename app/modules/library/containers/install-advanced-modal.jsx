@@ -180,7 +180,7 @@ class LibraryInstallAdvancedModal extends React.Component {
               <a
                 onClick={() =>
                   this.props.osOpenUrl(
-                    'https://docs.platformio.org/page/projectconf/section_env_library.html#lib-deps'
+                    'https://docs.piolabs.com/reference/platformio-ini/env/lib-deps'
                   )
                 }
               >
@@ -238,7 +238,7 @@ class LibraryInstallAdvancedModal extends React.Component {
                 <a
                   onClick={() =>
                     this.props.osOpenUrl(
-                      'https://docs.platformio.org/page/userguide/lib/cmd_install.html'
+                      'https://docs.piolabs.com/reference/cli/pio-pkg/install'
                     )
                   }
                 >

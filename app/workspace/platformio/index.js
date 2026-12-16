@@ -19,7 +19,7 @@ const urls = {
   twitter: 'https://twitter.com/PlatformIO_Org',
   facebook: 'https://www.facebook.com/platformio',
   linkedin: 'https://www.linkedin.com/company/platformio',
-  github: 'https://github.com/platformio',
+  github: 'https://github.com/platformio/platformio-core',
   community: 'https://community.platformio.org',
 };
 
@@ -33,13 +33,11 @@ export default {
   companyLogoSrc: require('./platformio_logo.png').default,
   showPIOVersions: true,
   footerQuickLinks: [
-    { title: 'Web', url: urls.home },
-    { title: 'Open Source', url: urls.github },
-    { title: 'Get Started', url: 'http://docs.platformio.org/page/ide/pioide.html' },
-    { title: 'Docs', url: 'http://docs.platformio.org' },
-    { title: 'News', url: urls.twitter },
+    { title: 'Get Started', url: 'https://docs.piolabs.com/get-started' },
+    { title: 'Docs', url: 'https://docs.piolabs.com' },
     { title: 'Community', url: urls.community },
-    { title: 'Contact Us', url: 'https://platformio.org/contact' },
+    { title: 'Blog', url: 'https://piolabs.com/blog/' },
+    { title: 'Company', url: 'https://piolabs.com/company/about.html' },
   ],
   urls,
   messages,

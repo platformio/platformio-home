@@ -124,7 +124,7 @@ lib_deps =`;
             <a
               onClick={() =>
                 this.props.osOpenUrl(
-                  'https://docs.platformio.org/page/projectconf/section_env_library.html#lib-deps'
+                  'https://docs.piolabs.com/reference/platformio-ini/env/lib-deps'
                 )
               }
             >

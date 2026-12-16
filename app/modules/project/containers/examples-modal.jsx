@@ -147,7 +147,9 @@ class ProjectExamplesModal extends React.Component {
             etc.). You can edit them later in{' '}
             <a
               onClick={() =>
-                this.props.osOpenUrl('http://docs.platformio.org/page/projectconf.html')
+                this.props.osOpenUrl(
+                  'https://docs.piolabs.com/reference/platformio-ini'
+                )
               }
             >
               Project Configuration File &quot;platformio.ini&quot;

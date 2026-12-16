@@ -97,7 +97,7 @@ export default class ProjectInitCarousel extends React.Component {
                   <a
                     onClick={() =>
                       this.props.osOpenUrl(
-                        'http://docs.platformio.org/page/projectconf.html'
+                        'https://docs.piolabs.com/reference/platformio-ini'
                       )
                     }
                   >
