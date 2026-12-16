@@ -24,7 +24,7 @@
     "highlight.js": "~11.3.1",
     "humanize": "~0.0.9",
     "jsonrpc-lite": "~2.2.0",
-    "marked": "~3.0.8",
+    "marked": "~4.3.0",
     "object-hash": "^2.2.0",
     "prop-types": "~15.7.2",
     "querystringify": "~2.2.0",
@@ -151,7 +151,7 @@
       "@placeholder-color": "darken(@text-color, 20%)"
     }
   },
-  "workspaces": {
+  "piohomeWorkspaces": {
     "platformio": {},
     "aceinna": {
       "themes": {
