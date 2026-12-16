@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import ReactGA from 'react-ga';
 import qs from 'querystringify';
 
 export function inIframe() {
@@ -23,20 +22,6 @@ export function inIframe() {
   } catch (err) {
     return true;
   }
-}
-
-export function reportException(description, fatal = false) {
-  if (description instanceof ErrorEvent) {
-    description = [
-      description.message,
-      `${description.filename}:${description.lineno}`,
-    ];
-  }
-  description = description.toString().replace(/@/g, '_');
-  ReactGA.exception({
-    description: description.substring(0, 8192),
-    fatal,
-  });
 }
 
 export function getStartLocation() {
@@ -60,7 +45,6 @@ export function goTo(history, path, state, redirect = false) {
     }
   }
   history.push(path, state);
-  ReactGA.ga('send', 'screenview', { screenName: path });
 }
 
 export function asyncDelay(ms) {

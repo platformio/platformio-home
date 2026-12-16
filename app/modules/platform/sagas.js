@@ -37,7 +37,6 @@ import {
 import { notifyError, notifySuccess, updateRouteBadge } from '../core/actions';
 
 import { PLATFORMIO_API_ENDPOINT } from '../../config';
-import ReactGA from 'react-ga';
 import { backendFetchData } from '../../store/backend';
 import { goTo } from '../core/helpers';
 import jsonrpc from 'jsonrpc-lite';
@@ -286,21 +285,12 @@ function* watchInstallPlatform() {
     let err,
       result = null;
     try {
-      const start = new Date().getTime();
-
       result = yield call(backendFetchData, {
         query: 'core.call',
         params: [
           ['pkg', 'install', '--global', '--platform', platform],
           { force_subprocess: true },
         ],
-      });
-
-      ReactGA.timing({
-        category: 'Platform',
-        variable: 'install',
-        value: new Date().getTime() - start,
-        label: platform,
       });
 
       // clean cache

@@ -22,7 +22,6 @@ import * as selectors from './selectors';
 import { Button, Modal, message, notification } from 'antd';
 import { call, put, select, takeEvery, takeLatest } from 'redux-saga/effects';
 import { deleteEntity, updateEntity, updateStorageItem } from '../../store/actions';
-import { inIframe, reportException } from './helpers';
 
 import { ConsentRejectedError } from '@core/errors';
 import React from 'react';
@@ -30,6 +29,7 @@ import URL from 'url-parse';
 import { USER_CONSENTS_KEY } from '@core/constants';
 import { backendFetchData } from '../../store/backend';
 import { getStore } from '../../store/index';
+import { inIframe } from './helpers';
 import jsonrpc from 'jsonrpc-lite';
 import qs from 'querystringify';
 import requests from 'superagent';
@@ -148,7 +148,6 @@ function* watchNotifyError() {
         </Button>
       ),
     });
-    reportException(`${title} => ${description}`);
   });
 }
 
@@ -208,8 +207,7 @@ function* watchOSRequests() {
             url.query.utm_medium = 'piohome';
 
             if (action.url.startsWith('http') && !inIframe()) {
-              const redirectWindow = window.open(url.toString(), '_blank');
-              redirectWindow.location;
+              window.open(url.toString(), '_blank', 'noopener');
             } else {
               yield call(backendFetchData, {
                 query: 'os.open_url',

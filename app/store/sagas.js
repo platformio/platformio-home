@@ -32,7 +32,6 @@ import librarySagas from '../modules/library/sagas';
 import { notifyError } from '../modules/core/actions';
 import platformSagas from '../modules/platform/sagas';
 import projectSagas from '../modules/project/sagas';
-import telemetrySagas from './telemetry';
 
 function* watchLoadStore() {
   yield takeLatest(actions.LOAD_STORE, function* () {
@@ -97,7 +96,6 @@ export default function* root() {
       watchLoadStore,
       autoSaveState,
       watchLazyUpdateInputValue,
-      ...telemetrySagas,
       ...accountSagas,
       ...coreSagas,
       ...deviceSagas,
