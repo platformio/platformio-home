@@ -44,7 +44,6 @@ import { selectEntity, selectStorageItem } from '../../store/selectors';
 import { ConfigFileModifiedError } from '@project/errors';
 import { ConsentRejectedError } from '@core/errors';
 import React from 'react';
-import ReactGA from 'react-ga';
 import { backendFetchData } from '../../store/backend';
 import { ensureUserConsent } from '@core/sagas';
 import { goTo } from '@core/helpers';
@@ -263,18 +262,9 @@ function* watchImportProject() {
     let err,
       result = null;
     try {
-      const start = new Date().getTime();
-
       result = yield call(backendFetchData, {
         query: 'project.import_pio',
         params: [projectDir],
-      });
-
-      ReactGA.timing({
-        category: 'Project',
-        variable: 'import',
-        value: new Date().getTime() - start,
-        label: projectDir,
       });
 
       yield put(
@@ -300,18 +290,9 @@ function* watchInitProject() {
     let err,
       result = null;
     try {
-      const start = new Date().getTime();
-
       result = yield call(backendFetchData, {
         query: 'project.init',
         params: [board, framework, projectDir],
-      });
-
-      ReactGA.timing({
-        category: 'Project',
-        variable: 'init',
-        value: new Date().getTime() - start,
-        label: board,
       });
 
       yield put(
@@ -339,18 +320,9 @@ function* watchImportArduinoProject() {
     let err,
       result = null;
     try {
-      const start = new Date().getTime();
-
       result = yield call(backendFetchData, {
         query: 'project.import_arduino',
         params: [board, useArduinoLibs, arduinoProjectDir],
-      });
-
-      ReactGA.timing({
-        category: 'Project',
-        variable: 'import_arduino',
-        value: new Date().getTime() - start,
-        label: board,
       });
 
       yield put(
