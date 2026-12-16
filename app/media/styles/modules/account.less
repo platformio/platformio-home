@@ -1,0 +1,90 @@
+/**
+ * Copyright (c) 2014-present PlatformIO <contact@platformio.org>
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+.account-page {
+  padding-top: @padding-sm;
+
+  h2 {
+    margin: @padding-lg 0 @padding-sm;
+  }
+
+  .account-header {
+    h1 {
+      margin: 0;
+    }
+
+    .ant-avatar {
+      background-color: @primary-color;
+    }
+
+    .account-header-text {
+      // keep the text next to the avatar; the button wraps when space runs out
+      flex: 1 1 220px;
+    }
+
+    .ant-btn {
+      margin: @padding-xs 0;
+    }
+  }
+
+  .account-benefit {
+    margin-bottom: @padding-md;
+
+    .ant-card {
+      height: 100%;
+    }
+
+    .ant-card-meta-avatar .anticon {
+      font-size: 24px;
+      color: @primary-color;
+    }
+
+    .ant-card-meta-title {
+      font-size: @font-size-base;
+      white-space: normal;
+    }
+
+    .ant-card-meta-description {
+      color: @text-color;
+    }
+  }
+
+  .account-command {
+    font-family: @code-family;
+    color: @heading-color;
+  }
+
+  .account-command-row {
+    flex: 1;
+  }
+
+  .account-get-started {
+    .account-command {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: @padding-xs;
+      padding: @padding-xs @padding-sm;
+      background-color: @background-color-base;
+      border: 1px solid @border-color-split;
+      border-radius: @border-radius-base;
+    }
+
+    .account-terminal-hint {
+      padding-top: @padding-sm;
+      border-top: 1px solid @border-color-split;
+    }
+  }
+}
