@@ -121,11 +121,14 @@ class RecentNews extends React.Component {
         <Card.Meta
           title={title}
           description={
-            <span
-              dangerouslySetInnerHTML={{
-                __html: item.text.replace(/[\n]+/g, '\n<br />'),
-              }}
-            />
+            <span>
+              {item.text.split(/\n+/).map((line, index) => (
+                <React.Fragment key={index}>
+                  {index > 0 && <br />}
+                  {line}
+                </React.Fragment>
+              ))}
+            </span>
           }
           style={{ color: 'red !important' }}
         />
