@@ -60,6 +60,11 @@ module.exports = {
       }
     ]
   },
+  optimization: {
+    // webpack 5.113 drops imports used by "react-dnd" when it skips unused
+    // re-exports, and the page fails with "Cannot find module 'react'"
+    sideEffects: false
+  },
   devServer: {
     static: './dist',
     // serve index.html in place of 404 responses to allow HTML5 history
