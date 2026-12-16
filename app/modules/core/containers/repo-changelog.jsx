@@ -93,8 +93,8 @@ class ReleaseNotes extends React.Component {
 
   render() {
     const renderer = new marked.Renderer();
-    renderer.link = function (href, title, text) {
-      const link = marked.Renderer.prototype.link.call(this, href, title, text);
+    renderer.link = function (token) {
+      const link = marked.Renderer.prototype.link.call(this, token);
       return link.replace('<a', '<a target="_blank" ');
     };
     marked.setOptions({

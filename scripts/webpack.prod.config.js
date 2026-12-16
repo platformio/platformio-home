@@ -92,6 +92,8 @@ module.exports = {
             options: {
               lessOptions: {
                 modifyVars: common.themeModifyVars,
+                math: 'always',
+                quietDeprecations: true,
                 javascriptEnabled: true
               }
             }
