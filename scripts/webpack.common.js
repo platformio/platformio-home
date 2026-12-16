@@ -21,8 +21,8 @@ const theme = process.env.PIOHOME_THEME || 'dark';
 const themeModifyVars = Object.assign(
   {},
   packageConfig.themes[theme],
-  (packageConfig.workspaces[workspace].themes
-    ? packageConfig.workspaces[workspace].themes[theme]
+  (packageConfig.piohomeWorkspaces[workspace].themes
+    ? packageConfig.piohomeWorkspaces[workspace].themes[theme]
     : null) || {}
 );
 
