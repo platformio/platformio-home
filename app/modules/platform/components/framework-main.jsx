@@ -19,6 +19,7 @@ import { Button, Col, Icon, Row, Spin, Tabs } from 'antd';
 import Boards from '../components/boards';
 import PropTypes from 'prop-types';
 import React from 'react';
+import { docsSlug } from '@core/helpers';
 
 export default class FrameworkDetailPage extends React.Component {
   static propTypes = {
@@ -102,7 +103,7 @@ export default class FrameworkDetailPage extends React.Component {
                 <a
                   onClick={() =>
                     this.props.osOpenUrl(
-                      `http://docs.platformio.org/page/frameworks/${this.props.data.name}.html`
+                      `https://docs.piolabs.com/hardware/frameworks/${docsSlug(this.props.data.name)}`
                     )
                   }
                 >

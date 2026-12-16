@@ -99,7 +99,7 @@ class DeviceSerialPage extends React.Component {
               <a
                 onClick={() =>
                   this.props.osOpenUrl(
-                    'http://docs.platformio.org/page/projectconf/section_env_upload.html#upload-port'
+                    'https://docs.piolabs.com/reference/platformio-ini/env/upload-port'
                   )
                 }
               >

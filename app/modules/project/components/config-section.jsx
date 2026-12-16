@@ -262,7 +262,6 @@ class ConfigSectionComponent extends React.PureComponent {
         <span className="option-actions">
           {schema && (
             <DocumentationLink
-              group={schema.group}
               name={name}
               scope={schema.scope}
               onClick={this.handleDocumentationClick}

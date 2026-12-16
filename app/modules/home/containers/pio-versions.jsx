@@ -42,7 +42,7 @@ class PioVersions extends React.Component {
             Core{' '}
             <a
               onClick={() =>
-                this.props.osOpenUrl('https://docs.platformio.org/page/history.html')
+                this.props.osOpenUrl('https://docs.piolabs.com/resources/changelog')
               }
             >
               {this.renderCoreVersion()}

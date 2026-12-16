@@ -111,9 +111,7 @@ export default class LibrarySearchForm extends React.Component {
           >
             platform:espressif8266
           </Button>
-          <a href="http://docs.platformio.org/page/userguide/lib/cmd_search.html">
-            more...
-          </a>
+          <a href="https://docs.piolabs.com/reference/cli/pio-pkg/search">more...</a>
         </div>
       </div>
     );

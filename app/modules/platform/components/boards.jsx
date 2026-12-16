@@ -17,7 +17,7 @@
 import * as workspaceSettings from '../../../workspace/settings';
 
 import { Alert, Badge, Button, Icon, Input, Spin, Table, Tooltip, message } from 'antd';
-import { cmpSort, fuzzySearch } from '@core/helpers';
+import { cmpSort, docsSlug, fuzzySearch } from '@core/helpers';
 
 import ClipboardJS from 'clipboard';
 import PropTypes from 'prop-types';
@@ -340,7 +340,7 @@ export default class Boards extends React.Component {
           <a
             onClick={() =>
               this.props.osOpenUrl(
-                `http://docs.platformio.org/page/boards/${record.platform.name}/${record.id}.html`
+                `https://docs.piolabs.com/hardware/boards/${docsSlug(record.platform.name)}/${docsSlug(record.id)}`
               )
             }
           >
@@ -626,9 +626,7 @@ export default class Boards extends React.Component {
             {' '}
             <a
               onClick={() =>
-                this.props.osOpenUrl(
-                  'http://docs.platformio.org/page/plus/unit-testing.html'
-                )
+                this.props.osOpenUrl('https://docs.piolabs.com/guides/unit-testing')
               }
             >
               {' '}
@@ -648,7 +646,7 @@ export default class Boards extends React.Component {
             <a
               onClick={() =>
                 this.props.osOpenUrl(
-                  `https://docs.platformio.org/page/boards/${record.platform.name}/${record.id}.html#debugging`
+                  `https://docs.piolabs.com/hardware/boards/${docsSlug(record.platform.name)}/${docsSlug(record.id)}#debugging`
                 )
               }
             >

@@ -1,3 +1,3 @@
 # PlatformIO Home
 
-A frontend for [PlatformIO Core](http://docs.platformio.org/en/latest/core.html).
+A frontend for [PlatformIO Core](https://docs.piolabs.com/get-started/platformio-core).

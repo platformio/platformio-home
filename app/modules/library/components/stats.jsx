@@ -50,9 +50,7 @@ export default class LibraryStats extends React.Component {
   }
 
   onDidRegister() {
-    this.props.osOpenUrl(
-      'http://docs.platformio.org/page/librarymanager/creating.html'
-    );
+    this.props.osOpenUrl('https://docs.piolabs.com/guides/libraries/creating');
   }
 
   render() {

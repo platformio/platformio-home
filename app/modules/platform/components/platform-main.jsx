@@ -24,6 +24,7 @@ import PlatformProjectExamples from '../containers/platform-examples';
 import PropTypes from 'prop-types';
 import React from 'react';
 import RepositoryChangelog from '../../core/containers/repo-changelog';
+import { docsSlug } from '@core/helpers';
 
 export default class PlatformMain extends React.Component {
   static propTypes = {
@@ -306,7 +307,7 @@ export default class PlatformMain extends React.Component {
                   onClick={() =>
                     this.props.osOpenUrl(
                       this.props.data.docs ||
-                        `http://docs.platformio.org/page/platforms/${this.props.data.name}.html`
+                        `https://docs.piolabs.com/hardware/platforms/${docsSlug(this.props.data.name)}`
                     )
                   }
                 >

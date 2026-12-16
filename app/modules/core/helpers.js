@@ -55,6 +55,11 @@ export function title(str) {
   return str[0].toUpperCase() + str.slice(1);
 }
 
+// Page names on docs.piolabs.com are lower case, with "-" for "_" and "."
+export function docsSlug(name) {
+  return name.toLowerCase().replace(/[_.]/g, '-');
+}
+
 export function cmpSort(a, b) {
   if (a < b) {
     return -1;
