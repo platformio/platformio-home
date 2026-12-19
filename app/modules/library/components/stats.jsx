@@ -50,7 +50,7 @@ export default class LibraryStats extends React.Component {
   }
 
   onDidRegister() {
-    this.props.osOpenUrl('https://docs.piolabs.com/guides/libraries/creating');
+    this.props.osOpenUrl('https://docs.piolabs.com/core/libraries/creating');
   }
 
   render() {

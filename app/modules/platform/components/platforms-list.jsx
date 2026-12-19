@@ -126,7 +126,7 @@ export default class PlatformsList extends React.Component {
               icon="plus-circle-o"
               onClick={() =>
                 this.props.osOpenUrl(
-                  'https://docs.piolabs.com/guides/custom-platforms-and-boards/creating-platform'
+                  'https://docs.piolabs.com/core/custom-platforms-and-boards/creating-platform'
                 )
               }
             >

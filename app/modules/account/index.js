@@ -30,12 +30,6 @@ const BENEFITS = [
     url: 'https://community.platformio.org/',
   },
   {
-    icon: 'cloud-server',
-    title: 'Remote development',
-    description: 'Upload, monitor and test on devices connected to another computer.',
-    url: `${DOCS_URL}/guides/remote-development`,
-  },
-  {
     icon: 'cloud-upload',
     title: 'Packages',
     description: 'Publish to the PlatformIO Registry and control who has access.',
@@ -97,9 +91,7 @@ class AccountIndex extends React.Component {
         <Col>
           <Button
             icon="read"
-            onClick={() =>
-              this.props.osOpenUrl(`${DOCS_URL}/get-started/platformio-account`)
-            }
+            onClick={() => this.props.osOpenUrl(`${DOCS_URL}/account`)}
           >
             Documentation
           </Button>
@@ -112,7 +104,7 @@ class AccountIndex extends React.Component {
     return (
       <Row type="flex" gutter={16}>
         {BENEFITS.map(({ icon, title, description, url }) => (
-          <Col key={title} xs={24} sm={12} lg={6} className="account-benefit">
+          <Col key={title} xs={24} sm={12} lg={8} className="account-benefit">
             <Card hoverable onClick={() => this.props.osOpenUrl(url)}>
               <Card.Meta
                 avatar={<Icon type={icon} />}
