@@ -626,7 +626,7 @@ export default class Boards extends React.Component {
             {' '}
             <a
               onClick={() =>
-                this.props.osOpenUrl('https://docs.piolabs.com/guides/unit-testing')
+                this.props.osOpenUrl('https://docs.piolabs.com/unit-testing')
               }
             >
               {' '}
